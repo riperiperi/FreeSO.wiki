@@ -5,3 +5,8 @@ Command | Function
 /banip (ip) | Bans the specified IP from the server
 /ban (name) | Bans the specified sim from the server 
 /unban (ip) | Unbans the specified IP from the server
+/close      | Safely closes the server. (use with charvatia!)
+/admin name | Make the specified sim an admin (build roommate with access to these commands AND BANS). 
+/builder name | Make the specified sim a roommate with build permissions. 
+/roomie name | Make the specified sim a roommate. 
+/visitor name | Make the specified sim a visitor.
