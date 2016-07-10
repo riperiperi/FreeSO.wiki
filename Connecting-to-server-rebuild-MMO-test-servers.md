@@ -1,7 +1,8 @@
-#Building to join a server
-* Clone the server-rebuild branch.
-* Run Other/Libs/FSOMonogame/Protobuild.exe as an Administrator.
-* In TSOClient, open FreeSO.sln and build from the build menu.
+#Building the Client
+Right now, servo (our build bot) does not correctly build the server-rebuild branch due to a misconfiguration. You must either download a prebuilt release, or build the client yourself:
+* Clone the server-rebuild branch. (make sure submodules are updated recursively!)
+* Run "Other/Libs/FSOMonogame/Protobuild.exe" as an Administrator. This will generate the monogame projects that FreeSO utilizes.
+* In "TSOClient/", open FreeSO.sln and build from the build menu.
 
 #Joining a server
 ### Install the certificates for a server with Self Signed Certificates:
