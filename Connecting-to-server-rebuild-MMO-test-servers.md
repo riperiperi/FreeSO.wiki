@@ -20,6 +20,7 @@ Currently, the game is set to connect to the same servers as the original game w
 Here are some example entries you might put in your System32/drivers/etc/hosts file, for the target server "1.2.3.4".
 
 `    1.2.3.4 auth.east.ea.com`
+
 `    1.2.3.4 tsocs.tso.ea.com`
 
 However, you can edit cityselector.ini and gameentry.ini to match the server's hostname, if they have correctly configured their server to accept connections from that specific hostname.
