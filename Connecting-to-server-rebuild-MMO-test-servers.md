@@ -9,6 +9,8 @@ Right now, servo (our build bot) does not correctly build the server-rebuild bra
 
 Install the relevant Root Authority Certificate (eg. CA.cer) into your trusted root certificate authorities:
 
+[Download the certificate for Jack's Server](http://jack.mawersoft.co.uk/CA.cer)
+
 1. Double click on the certificate.
 2. Click Install certificate.
 3. Click Next.
