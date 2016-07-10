@@ -1,7 +1,5 @@
 #Building the Client
-For the time being, Servo, Rhys' build bot, does not correctly build the server-rebuild branch due to a misconfiguration. You must either download a prebuilt release, or build the client yourself.
-
-If you're just looking to get started, you can use [Jack's prebuilt game files](http://jack.mawersoft.co.uk/FreeSO.zip), but if you want to build the game, you can use the instructions below.
+Right now, servo (our build bot) does not correctly build the server-rebuild branch due to a misconfiguration. You must either download a prebuilt release, or build the client yourself:
 
 * Clone the server-rebuild branch. (make sure submodules are updated recursively!)
 * Run "Other/Libs/FSOMonogame/Protobuild.exe" as an Administrator. This will generate the monogame projects that FreeSO utilizes.
@@ -11,8 +9,6 @@ If you're just looking to get started, you can use [Jack's prebuilt game files](
 ### Install the certificates for a server with Self Signed Certificates:
 
 Install the relevant Root Authority Certificate (eg. CA.cer) into your trusted root certificate authorities:
-
-[Download the certificate for Jack's Server](http://jack.mawersoft.co.uk/CA.cer)
 
 1. Double click on the certificate.
 2. Click Install certificate.
