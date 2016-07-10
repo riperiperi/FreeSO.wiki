@@ -1,5 +1,8 @@
 #Building the Client
-Right now, servo (our build bot) does not correctly build the server-rebuild branch due to a misconfiguration. You must either download a prebuilt release, or build the client yourself:
+For the time being, Servo, Rhys' build bot, does not correctly build the server-rebuild branch due to a misconfiguration. You must either download a prebuilt release, or build the client yourself.
+
+If you're just looking to get started, you can use [Jack's prebuilt game files](http://jack.mawersoft.co.uk/FreeSO.zip), but if you want to build the game, you can use the instructions below.
+
 * Clone the server-rebuild branch. (make sure submodules are updated recursively!)
 * Run "Other/Libs/FSOMonogame/Protobuild.exe" as an Administrator. This will generate the monogame projects that FreeSO utilizes.
 * In "TSOClient/", open FreeSO.sln and build from the build menu.
