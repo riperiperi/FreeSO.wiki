@@ -8,6 +8,7 @@ Command | Function
 /visitor name | Make the specified sim a visitor.
 
 Some commands can be run by any client, and typically provide debug information for the tile where the mouse cursor is.
+
 Command | Function
 ----|------
 !roomat | Prints the room number at the cursor, and lists adjacent rooms.
