@@ -43,8 +43,13 @@ By default, replacement meshes and textures are saved in the Content/MeshReplace
 
 This also allows you to save reconstruction settings for your object (these changes are temporary if iff mode is not enabled), which is useful if you are using the FreeSO official blender object exporter. Changes can be saved on the main volcanic window, as usual.
 
+# Multitile Objects
+In The Sims, multitile objects are made out of separate single tile parts. In volcanic, you can choose which single tile part you are modifying from the combo box on the top right. In 3D Debug, all tiles except from the target part will disappear when you have selected a single tile.
+
+There are two approaches to making multitile objects. Making replacement meshes for each single tile, or making a large mesh which covers the whole thing on a single tile, and blanking out the other tiles with empty OBJ files. It is up to the modeller to decide which is appropriate, though you will likely have to make your own texture to perform the full object replacement on one tile.
+
 # Notes
-If your OS language has an unusual convention for numbers with decimal points (ie. 1,400 rather than 1.400) meshes will import with an incorrect size. For now, your region decimal point and number separator settings should be set to the windows defaults.
+If your OS language has an unusual convention for numbers with decimal points (ie. 1,400 rather than 1.400) meshes will import with an incorrect size. For now, your region decimal point and number separator settings should be set to the english defaults.
 
 Volcanic is unstable in DirectX mode, due to the way the GUI embedded game displays work. It is likely that volcanic will quickly crash when looking at the Debug 3D tab for an extended period of time. While it is recommended to run 3D mode in DirectX, you should run Volcanic in OpenGL anyways.
 
