@@ -34,7 +34,7 @@ Meshes with custom textures should have objects named as follows.
 
 ![](https://cdn.discordapp.com/attachments/353342790698270720/353343920383721473/unknown.png)
 
-The corresponding textures for each object should be found in the same folder as your exported .OBJ. They don't need the dynamic sprite index (eg. _0) prepended, since texture resources are shared between all sprites in an iff file.
+The corresponding textures for each object should be found in the same folder as your exported .OBJ. They don't need the dynamic sprite index (eg. 0_) prepended, since texture resources are shared between all sprites in an iff file.
 
 ![](https://cdn.discordapp.com/attachments/353342790698270720/353343608268521473/unknown.png)
 
