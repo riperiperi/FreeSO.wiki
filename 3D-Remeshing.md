@@ -49,8 +49,6 @@ In The Sims, multitile objects are made out of separate single tile parts. In vo
 There are two approaches to making multitile objects. Making replacement meshes for each single tile, or making a large mesh which covers the whole thing on a single tile, and blanking out the other tiles with empty OBJ files. It is up to the modeller to decide which is appropriate, though you will likely have to make your own texture to perform the full object replacement on one tile.
 
 # Notes
-If your OS language has an unusual convention for numbers with decimal points (ie. 1,400 rather than 1.400) meshes will import with an incorrect size. For now, your region decimal point and number separator settings should be set to the english defaults.
-
 Volcanic is unstable in DirectX mode, due to the way the GUI embedded game displays work. It is likely that volcanic will quickly crash when looking at the Debug 3D tab for an extended period of time. While it is recommended to run 3D mode in DirectX, you should run Volcanic in OpenGL anyways.
 
-FreeSO does not currently support texture wrapping or mipmapping, due to concerns with hardware support for NPOT textures. Assume that the texture mode will be clamped when importing into FreeSO. There is currently also no default diffuse shading or other lighting model in FreeSO, so it is expected that lighting has been baked into the textures for imported meshes.
+FreeSO does not currently support texture wrapping or mipmapping (for custom textures), due to concerns with hardware support for NPOT textures. Assume that the texture mode will be clamped when importing into FreeSO. There is currently also no default diffuse shading or other lighting model in FreeSO, so it is expected that lighting has been baked into the textures for imported meshes.
