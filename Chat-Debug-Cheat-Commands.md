@@ -16,6 +16,7 @@ For avatars with "Admin" level privileges, some commands are available for the l
 Command | Function
 ----|------
 /fixall | Restores wear to 0% for all objects and fixes broken objects on the lot.
+/tuning special 0 0 [int] | Disable fire spread (0) or enable fire spread (1)
 /tuning special 0 1 1.0 | Disable sim collision
 /tuning special 0 1 0.0 | Re-enables sim collision, but only for new sims joining the property
 /tuning special 0 2 [float] | Darkens and Lightens the current property (default value is 0.375)
