@@ -1,4 +1,4 @@
-For avatars with "Admin" level privileges, some commands are available to the owner to allow role-switching and debug.
+For avatars with "Admin" level privileges, some commands are available to allow role-switching and help with debugging (best used in sandbox).
 
 Command | Function
 ----|------
@@ -6,6 +6,20 @@ Command | Function
 /builder name | Make the specified sim a roommate with build permissions. 
 /roomie name | Make the specified sim a roommate. 
 /visitor name | Make the specified sim a visitor.
+/qtrday <int> | Simulates x number of quarter days on the lot (useful for testing breaking an object)
+/time <hours:int> <minutes:int> | Sets the time of day using 24 hour time.
+/setjob <type:int> <level:int> | Set your job.
+/reload | Re-sync the lot.
+
+For avatars with "Admin" level privileges, some commands are available for the live server to help with events.
+
+Command | Function
+----|------
+/fixall | Restores wear to 0% for all objects and fixes broken objects on the lot.
+/tuning special 0 1 1.0 | Disable sim collision
+/tuning special 0 1 0.0 | Re-enables sim collision, but only for new sims joining the property
+/tuning special 0 2 <float> | Darkens and Lightens the current property (default value is 0.375)
+/tuning forcedTuning 0 0 0 | Removes all special tuning (requires lot reset)
 
 Some commands can be run by any client, and typically provide debug information for the tile where the mouse cursor is.
 
