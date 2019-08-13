@@ -57,26 +57,119 @@ Returns every reserved lot, its name, online lots, and all online lot's populati
 | `onlineCount` | `array[integer]` | An array of lot population for lots that are open (the index matches up with the activeLots array). |
 
 ### Response
-```
+```json
 {
-  names: [
+  "names": [
     "Sunrise Crater Town Hall",
     "M.O.M.I. Headquarters"
   ],
-  reservedLots: [
+  "reservedLots": [
     13828397,
     13828398
   ],
-  activeLots: [
+  "activeLots": [
     13828397
   ],
-  onlineCount: [
+  "onlineCount": [
     10
   ]
 }
 ```
 ### Live Response
 <https://api.freeso.org/userapi/city/1/city.json>
+
+## Avatars
+### Get All Avatars By Page
+```
+/userapi/city/{shardId}/avatars/page/{pageNum}
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `shardId` | `integer` | The value of `shard_id` in `fso_shards` for a city. This will likely always be `1`. |
+| `pageNum` | `integer` | The page of avatars you'd like to request. pageNum `1` will give you the total number of pages. |
+
+#### Response
+```json
+{
+  "page": 1,
+  "total_pages": 1,
+  "total_avatars": 1,
+  "avatars_on_page": 1,
+  "avatars": [
+    {
+      "avatar_id": 1,
+      "shard_id": 1,
+      "name": "burglar cop",
+      "gender": 0,
+      "date": 1483660800,
+      "description": "  the law is a suggestion\r\n          but its a pretty good one tbh\r\n\r\n                                                     -me\r\n\r\ndont freak out if im just standing there starving im probably developing something worth dying for\r\n",
+      "current_job": 5,
+      "mayor_nhood": null
+    }
+  ]
+}
+```
+
+#### Live Response
+<https://api.freeso.org/userapi/city/1/avatars/page/1>
+
+### Get All Avatars By Neighborhood
+```
+/userapi/city/{shardId}/avatars/neighborhood/{nhoodId}
+```
+Get all avatars that live in a neighborhood.
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `shardId` | `integer` | The value of `shard_id` in `fso_shards` for a city. This will likely always be `1`. |
+| `nhoodId` | `integer` | The value of `neighborhood_id` in `fso_neighborhoods` for a neighborhood. |
+
+#### Response
+```json
+{
+  "avatars": [
+    {
+      "avatar_id": 1,
+      "shard_id": 1,
+      "name": "burglar cop",
+      "gender": 0,
+      "date": 1483660800,
+      "description": "  the law is a suggestion\r\n          but its a pretty good one tbh\r\n\r\n                                                     -me\r\n\r\ndont freak out if im just standing there starving im probably developing something worth dying for\r\n",
+      "current_job": 5,
+      "mayor_nhood": null
+    }
+  ]
+}
+```
+
+#### Live Response
+<https://api.freeso.org/userapi/city/1/avatars/neighborhood/54>
+
+### Get All Online Avatars
+```
+/userapi/avatars/online
+```
+
+### Response
+```json
+{
+  "avatars_online_count": 1,
+  "avatars": [
+    {
+      "avatar_id": 1,
+      "name": "burglar cop",
+      "privacy_mode": 0,
+      "location": 13828398
+    }
+  ]
+}
+```
+
+### Live Response
+<https://api.freeso.org/userapi/avatars/online>
 
 ***
 
