@@ -7,6 +7,9 @@
         3. [Get All Online Lots](#get-all-online-lots)
     2. [Lot](#lot)
     3. [Avatars](#avatars)
+        1. [Get All Avatars By Page](#get-all-avatars-by-page)
+        2. [Get All Avatars By Neighborhood](#get-all-avatars-by-neighborhood)
+        3. [Get All Online Avatars](#get-all-online-avatars)
     4. [Top 100](#top-100)
     5. [Neighborhoods](#neighborhoods)
     6. [Neighborhood](#neighborhood)
@@ -14,7 +17,9 @@
     8. [Bulletin](#bulletin)
     9. [Elections](#elections)
     10. [City](#city)
+        1. [city.json](#cityjson)
     11. [Media](#media)
+        1. [Get Lot Thumbnail](#get-lot-thumbnail)
 
 13. [Extending The API](#extending-the-api)
 14. [Notable Projects Using The API](#notable-projects-using-the-api)
@@ -90,6 +95,102 @@ Use [city.json](#cityjson) to retrieve all lots.
 ```
 #### Live Response
 <https://api.freeso.org/userapi/city/1/lots/online>
+
+## Lot
+### Get Lot By ID
+```
+/userapi/lots/{lotId}
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `lotId` | `integer` | The value of `lot_id` in `fso_lots` for a lot. |
+
+#### Response
+```json
+{
+  "shard_id": 1,
+  "owner_id": 887,
+  "roommates": [
+    887
+  ],
+  name: "M.O.M.I. Headquarters",
+  description: "",
+  location: 13828398,
+  neighborhood_id: 54,
+  created_date: 1518961270,
+  category: 5,
+  skill_mode: 0,
+  admit_mode: 1
+}
+```
+#### Live Response
+<https://api.freeso.org/userapi/lots/6634>
+
+### Get Lot By Location
+```
+/userapi/city/{shardId}/lots/location/{locationId}
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `shardId` | `integer` | The value of `shard_id` in `fso_shards` for a city. This will likely always be `1`. |
+| `locationId` | `integer` | The value of `location` in `fso_lots` for a lot. |
+
+#### Response
+```json
+{
+  "shard_id": 1,
+  "owner_id": 887,
+  "roommates": [
+    887
+  ],
+  name: "M.O.M.I. Headquarters",
+  description: "",
+  location: 13828398,
+  neighborhood_id: 54,
+  created_date: 1518961270,
+  category: 5,
+  skill_mode: 0,
+  admit_mode: 1
+}
+```
+#### Live Response
+https://api.freeso.org/userapi/city/1/lots/location/13828398
+
+### Get Lot By Name
+```
+/userapi/city/{shardId}/lots/name/{lotName}
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `shardId` | `integer` | The value of `shard_id` in `fso_shards` for a city. This will likely always be `1`. |
+| `lotName` | `string` | The value of `name` in `fso_lots` for a lot. **Warning: Make sure this string is URL encoded** |
+
+#### Response
+```json
+{
+  "shard_id": 1,
+  "owner_id": 887,
+  "roommates": [
+    887
+  ],
+  name: "M.O.M.I. Headquarters",
+  description: "",
+  location: 13828398,
+  neighborhood_id: 54,
+  created_date: 1518961270,
+  category: 5,
+  skill_mode: 0,
+  admit_mode: 1
+}
+```
+#### Live Response
+https://api.freeso.org/userapi/city/1/lots/name/M.O.M.I.%20Headquarters
 
 ## Avatars
 ### Get All Avatars By Page
