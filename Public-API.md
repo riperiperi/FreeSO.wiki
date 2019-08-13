@@ -2,29 +2,33 @@
 1. [Overview](#overview)
 2. [API](#api)
     1. [Lots](#lots)
-        1. [Get All Lots](#get-all-lots)
-        2. [Get All Lots By Neighborhood](#get-all-lots-by-neighborhood)
-        3. [Get All Online Lots](#get-all-online-lots)
+        1. [Get Lots](#get-lots)
+        2. [Get Lots By Neighborhood](#get-lots-by-neighborhood)
+        3. [Get Online Lots](#get-online-lots)
     2. [Lot](#lot)
         1. [Get Lot By ID](#get-lot-by-id)
         2. [Get Lot By Location](#get-lot-by-location)
         3. [Get Lot By Name](#get-lot-by-name)
     3. [Avatars](#avatars)
-        1. [Get All Avatars By Page](#get-all-avatars-by-page)
-        2. [Get All Avatars By Neighborhood](#get-all-avatars-by-neighborhood)
-        3. [Get All Online Avatars](#get-all-online-avatars)
+        1. [Get Avatars By Page](#get-avatars-by-page)
+        2. [Get Avatars By Neighborhood](#get-avatars-by-neighborhood)
+        3. [Get Online Avatars](#get-online-avatars)
     4. [Avatar](#avatar)
         1. [Get Avatar By ID](#get-avatar-by-id)
         2. [Get Avatar By Name](#get-avatar-by-name)
     4. [Top 100](#top-100)
     5. [Neighborhoods](#neighborhoods)
-        1. [Get All Neighborhoods](#get-all-neighborhoods)
+        1. [Get Neighborhoods](#get-neighborhoods)
     6. [Neighborhood](#neighborhood)
         1. [Get Neighborhood By ID](#get-neighborhood-by-id)
         2. [Get Neighborhood By Name](#get-neighborhood-by-name)
     7. [Bulletins](#bulletins)
+        1. [Get Bulletins By Neighborhood](#get-bulletins-by-neighborhood)
+        2. [Get Bulletins By Type](#get-bulletins-by-type)
     8. [Bulletin](#bulletin)
-    9. [Elections](#elections)
+        1. [Get Bulletin By ID](#get-bulletin-by-id)
+    9. [Election](#election)
+        1. [Get Election By Neighborhood](#get-election-by-neighborhood)
     10. [City](#city)
         1. [city.json](#cityjson)
     11. [Media](#media)
@@ -42,10 +46,10 @@ The live server API, `api.freeso.org` can be accessed via HTTP or HTTPS. You sho
 # API
 
 ## Lots
-### Get All Lots
+### Get Lots
 Use [city.json](#cityjson) to retrieve all lots.
 
-### Get All Lots By Neighborhood
+### Get Lots By Neighborhood
 ```
 /userapi/city/{shardId}/lots/neighborhood/{nhoodId}
 ```
@@ -74,7 +78,7 @@ Use [city.json](#cityjson) to retrieve all lots.
 #### Live Response
 <https://api.freeso.org/userapi/city/1/lots/neighborhood/54>
 
-### Get All Online Lots
+### Get Online Lots
 ```
 /userapi/city/{shardId}/online
 ```
@@ -201,7 +205,7 @@ Use [city.json](#cityjson) to retrieve all lots.
 <https://api.freeso.org/userapi/city/1/lots/name/M.O.M.I.%20Headquarters>
 
 ## Avatars
-### Get All Avatars By Page
+### Get Avatars By Page
 ```
 /userapi/city/{shardId}/avatars/page/{pageNum}
 ```
@@ -236,7 +240,7 @@ Use [city.json](#cityjson) to retrieve all lots.
 #### Live Response
 <https://api.freeso.org/userapi/city/1/avatars/page/1>
 
-### Get All Avatars By Neighborhood
+### Get Avatars By Neighborhood
 ```
 /userapi/city/{shardId}/avatars/neighborhood/{nhoodId}
 ```
@@ -267,7 +271,7 @@ Use [city.json](#cityjson) to retrieve all lots.
 #### Live Response
 <https://api.freeso.org/userapi/city/1/avatars/neighborhood/54>
 
-### Get All Online Avatars
+### Get Online Avatars
 ```
 /userapi/avatars/online
 ```
@@ -344,7 +348,7 @@ Use [city.json](#cityjson) to retrieve all lots.
 <https://api.freeso.org/userapi/city/1/avatars/burglar%20cop>
 
 ## Neighborhoods
-### Get All Neighborhoods
+### Get Neighborhoods
 ```
 /userapi/city/{shardId}/neighborhoods/all
 ```
@@ -365,7 +369,7 @@ Use [city.json](#cityjson) to retrieve all lots.
       "color": 0,
       "town_hall_id": 6634,
       "icon_url": null,
-      "mayor_id: 108523,
+      "mayor_id": 108523,
       "mayor_elected_date": 1565012163,
       "election_cycle_id": null
     }
@@ -395,7 +399,7 @@ Use [city.json](#cityjson) to retrieve all lots.
   "color": 0,
   "town_hall_id": 6634,
   "icon_url": null,
-  "mayor_id: 108523,
+  "mayor_id": 108523,
   "mayor_elected_date": 1565012163,
   "election_cycle_id": null
 }
@@ -422,7 +426,7 @@ Use [city.json](#cityjson) to retrieve all lots.
   "color": 0,
   "town_hall_id": 6634,
   "icon_url": null,
-  "mayor_id: 108523,
+  "mayor_id": 108523,
   "mayor_elected_date": 1565012163,
   "election_cycle_id": null
 }
@@ -431,7 +435,7 @@ Use [city.json](#cityjson) to retrieve all lots.
 <https://api.freeso.org/userapi/neighborhoods/D.A.M.N.>
 
 ## Bulletins
-### Get All Bulletins By Neighborhood
+### Get Bulletins By Neighborhood
 ```
 /userapi/neighborhood/{nhoodId}/bulletins
 ```
@@ -521,7 +525,36 @@ Use [city.json](#cityjson) to retrieve all lots.
 }
 ```
 #### Live Response
-https://api.freeso.org/userapi/neighborhood/54/bulletins/241
+<https://api.freeso.org/userapi/neighborhood/54/bulletins/241>
+
+## Election
+### Get Election By Neighborhood
+```
+/userapi/neighborhood/{nhoodId}/elections
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `nhoodId` | `integer` | The value of `neighborhood_id` in `fso_neighborhoods` for a neighborhood. |
+
+#### Response
+```json
+{
+  "current_state": 1,
+  "neighborhood_id": 54,
+  "start_date": 1565630999,
+  "end_date": 1566062999,
+  "candidates": []
+}
+```
+```json
+{
+  "error": "Election cycle not found"
+}
+```
+#### Live Response
+<https://api.freeso.org/userapi/neighborhood/54/elections>
 
 ## City
 ### city.json
