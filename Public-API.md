@@ -6,13 +6,19 @@
         2. [Get All Lots By Neighborhood](#get-all-lots-by-neighborhood)
         3. [Get All Online Lots](#get-all-online-lots)
     2. [Lot](#lot)
+        1. [Get Lot By ID](#get-lot-by-id)
+        2. [Get Lot By Location](#get-lot-by-location)
+        3. [Get Lot By Name](#get-lot-by-name)
     3. [Avatars](#avatars)
         1. [Get All Avatars By Page](#get-all-avatars-by-page)
         2. [Get All Avatars By Neighborhood](#get-all-avatars-by-neighborhood)
         3. [Get All Online Avatars](#get-all-online-avatars)
     4. [Top 100](#top-100)
     5. [Neighborhoods](#neighborhoods)
+        1. [Get All Neighborhoods](#get-all-neighborhoods)
     6. [Neighborhood](#neighborhood)
+        1. [Get Neighborhood By ID](#get-neighborhood-by-id)
+        2. [Get Neighborhood By Name](#get-neighborhood-by-name)
     7. [Bulletins](#bulletins)
     8. [Bulletin](#bulletin)
     9. [Elections](#elections)
@@ -115,14 +121,14 @@ Use [city.json](#cityjson) to retrieve all lots.
   "roommates": [
     887
   ],
-  name: "M.O.M.I. Headquarters",
-  description: "",
-  location: 13828398,
-  neighborhood_id: 54,
-  created_date: 1518961270,
-  category: 5,
-  skill_mode: 0,
-  admit_mode: 1
+  "name": "M.O.M.I. Headquarters",
+  "description": "",
+  "location": 13828398,
+  "neighborhood_id": 54,
+  "created_date": 1518961270,
+  "category": 5,
+  "skill_mode": 0,
+  "admit_mode": 1
 }
 ```
 #### Live Response
@@ -147,14 +153,14 @@ Use [city.json](#cityjson) to retrieve all lots.
   "roommates": [
     887
   ],
-  name: "M.O.M.I. Headquarters",
-  description: "",
-  location: 13828398,
-  neighborhood_id: 54,
-  created_date: 1518961270,
-  category: 5,
-  skill_mode: 0,
-  admit_mode: 1
+  "name": "M.O.M.I. Headquarters",
+  "description": "",
+  "location": 13828398,
+  "neighborhood_id": 54,
+  "created_date": 1518961270,
+  "category": 5,
+  "skill_mode": 0,
+  "admit_mode": 1
 }
 ```
 #### Live Response
@@ -179,14 +185,14 @@ https://api.freeso.org/userapi/city/1/lots/location/13828398
   "roommates": [
     887
   ],
-  name: "M.O.M.I. Headquarters",
-  description: "",
-  location: 13828398,
-  neighborhood_id: 54,
-  created_date: 1518961270,
-  category: 5,
-  skill_mode: 0,
-  admit_mode: 1
+  "name": "M.O.M.I. Headquarters",
+  "description": "",
+  "location": 13828398,
+  "neighborhood_id": 54,
+  "created_date": 1518961270,
+  "category": 5,
+  "skill_mode": 0,
+  "admit_mode": 1
 }
 ```
 #### Live Response
@@ -264,6 +270,8 @@ https://api.freeso.org/userapi/city/1/lots/name/M.O.M.I.%20Headquarters
 /userapi/avatars/online
 ```
 
+
+
 #### Response
 ```json
 {
@@ -280,6 +288,93 @@ https://api.freeso.org/userapi/city/1/lots/name/M.O.M.I.%20Headquarters
 ```
 #### Live Response
 <https://api.freeso.org/userapi/avatars/online>
+
+## Neighborhoods
+### Get All Neighborhoods
+```
+/userapi/city/{shardId}/neighborhoods/all
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `shardId` | `integer` | The value of `shard_id` in `fso_shards` for a city. This will likely always be `1`. |
+
+#### Response
+```json
+{
+  "neighborhoods": [
+    {
+      "neighborhood_id: 54,
+      "name": "D.A.M.N.",
+      "description": "Fully known as the D.A.D.D.I. And M.O.M.I. Neighborhood. The home of the Sunrise Crater government, who have the final say over all decisions and neighborhoods despite never being elected.\r\n\r\nFamous for its huge annual events, incredibly high rate of arson and non-existent firefighter response, this location has a higher mortality rate for visitors than any other mountain on the planet.",
+      "color": 0,
+      "town_hall_id": 6634,
+      "icon_url": null,
+      "mayor_id: 108523,
+      "mayor_elected_date": 1565012163,
+      "election_cycle_id": null
+    }
+  ]
+}
+```
+#### Live Response
+<https://api.freeso.org/userapi/city/1/neighborhoods/all>
+
+## Neighborhood
+### Get Neighborhood By ID
+```
+/userapi/neighborhoods/{nhoodId}
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `nhoodId` | `integer` | The value of `neighborhood_id` in `fso_neighborhoods` for a neighborhood. |
+
+#### Response
+```json
+{
+  "neighborhood_id: 54,
+  "name": "D.A.M.N.",
+  "description": "Fully known as the D.A.D.D.I. And M.O.M.I. Neighborhood. The home of the Sunrise Crater government, who have the final say over all decisions and neighborhoods despite never being elected.\r\n\r\nFamous for its huge annual events, incredibly high rate of arson and non-existent firefighter response, this location has a higher mortality rate for visitors than any other mountain on the planet.",
+  "color": 0,
+  "town_hall_id": 6634,
+  "icon_url": null,
+  "mayor_id: 108523,
+  "mayor_elected_date": 1565012163,
+  "election_cycle_id": null
+}
+```
+#### Live Response
+<https://api.freeso.org/userapi/neighborhoods/54>
+
+### Get Neighborhood By Name
+```
+/userapi/neighborhoods/{nhoodName}
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `nhoodName` | `string` | The value of `name` in `fso_neighborhoods` for a neighborhood. **Warning: Make sure this string is URL encoded** |
+
+#### Response
+```json
+{
+  "neighborhood_id: 54,
+  "name": "D.A.M.N.",
+  "description": "Fully known as the D.A.D.D.I. And M.O.M.I. Neighborhood. The home of the Sunrise Crater government, who have the final say over all decisions and neighborhoods despite never being elected.\r\n\r\nFamous for its huge annual events, incredibly high rate of arson and non-existent firefighter response, this location has a higher mortality rate for visitors than any other mountain on the planet.",
+  "color": 0,
+  "town_hall_id": 6634,
+  "icon_url": null,
+  "mayor_id: 108523,
+  "mayor_elected_date": 1565012163,
+  "election_cycle_id": null
+}
+```
+#### Live Response
+<https://api.freeso.org/userapi/neighborhoods/D.A.M.N.>
 
 ## City
 ### city.json
