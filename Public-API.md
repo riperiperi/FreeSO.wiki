@@ -1,40 +1,42 @@
 ##### Table of Contents  
 1. [Overview](#overview)
 2. [API](#api)
-    1. [Lots](#lots)
-        1. [Get Lots](#get-lots)
-        2. [Get Lots By Neighborhood](#get-lots-by-neighborhood)
-        3. [Get Online Lots](#get-online-lots)
-    2. [Lot](#lot)
-        1. [Get Lot By ID](#get-lot-by-id)
-        2. [Get Lot By Location](#get-lot-by-location)
-        3. [Get Lot By Name](#get-lot-by-name)
-    3. [Avatars](#avatars)
+    1. [Avatars](#avatars)
         1. [Get Avatars By Page](#get-avatars-by-page)
         2. [Get Avatars By Neighborhood](#get-avatars-by-neighborhood)
         3. [Get Online Avatars](#get-online-avatars)
-    4. [Avatar](#avatar)
+    2. [Avatar](#avatar)
         1. [Get Avatar By ID](#get-avatar-by-id)
         2. [Get Avatar By Name](#get-avatar-by-name)
-    4. [Top 100](#top-100)
-    5. [Neighborhoods](#neighborhoods)
+    3. [Lots](#lots)
+        1. [Get Lots](#get-lots)
+        2. [Get Lots By Neighborhood](#get-lots-by-neighborhood)
+        3. [Get Online Lots](#get-online-lots)
+    4. [Lot](#lot)
+        1. [Get Lot By ID](#get-lot-by-id)
+        2. [Get Lot By Location](#get-lot-by-location)
+        3. [Get Lot By Name](#get-lot-by-name)
+    5. [Top 100](#top-100)
+        1. [Get All Top 100s](#get-all-top-100s)
+        2. [Get Top 100 By Category](#get-top-100-by-category)
+    6. [Neighborhoods](#neighborhoods)
         1. [Get Neighborhoods](#get-neighborhoods)
-    6. [Neighborhood](#neighborhood)
+    7. [Neighborhood](#neighborhood)
         1. [Get Neighborhood By ID](#get-neighborhood-by-id)
         2. [Get Neighborhood By Name](#get-neighborhood-by-name)
-    7. [Bulletins](#bulletins)
+    8. [Bulletins](#bulletins)
         1. [Get Bulletins By Neighborhood](#get-bulletins-by-neighborhood)
         2. [Get Bulletins By Type](#get-bulletins-by-type)
-    8. [Bulletin](#bulletin)
+    9. [Bulletin](#bulletin)
         1. [Get Bulletin By ID](#get-bulletin-by-id)
-    9. [Election](#election)
+    10. [Election](#election)
         1. [Get Election By Neighborhood](#get-election-by-neighborhood)
-    10. [City](#city)
+    11. [City](#city)
         1. [city.json](#cityjson)
-    11. [Media](#media)
+    12. [Media](#media)
         1. [Get Lot Thumbnail](#get-lot-thumbnail)
-13. [Extending The API](#extending-the-api)
-14. [Notable Projects Using The API](#notable-projects-using-the-api)
+3. [Extending The API](#extending-the-api)
+4. [Notable Projects Using The API](#notable-projects-using-the-api)
 
 # Overview
 This document describes the resources that make up FreeSO's public API. It is currently in beta and subject to change at any time.
@@ -44,6 +46,148 @@ The live server API, `api.freeso.org` can be accessed via HTTP or HTTPS. You sho
 ***
 
 # API
+## Avatars
+### Get Avatars By Page
+```
+/userapi/city/{shardId}/avatars/page/{pageNum}
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `shardId` | `integer` | The value of `shard_id` in `fso_shards` for a city. This will likely always be `1`. |
+| `pageNum` | `integer` | The page of avatars you'd like to request. pageNum `1` will give you the total number of pages. |
+
+#### Response
+```json
+{
+  "page": 1,
+  "total_pages": 1,
+  "total_avatars": 1,
+  "avatars_on_page": 1,
+  "avatars": [
+    {
+      "avatar_id": 887,
+      "shard_id": 1,
+      "name": "burglar cop",
+      "gender": 0,
+      "date": 1486420929,
+      "description": "  the law is a suggestion\r\n          but its a pretty good one tbh\r\n\r\n                                                     -me\r\n\r\ndont freak out if im just standing there starving im probably developing something worth dying for\r\n",
+      "current_job": 5,
+      "mayor_nhood": null
+    }
+  ]
+}
+```
+#### Live Response
+<https://api.freeso.org/userapi/city/1/avatars/page/1>
+
+### Get Avatars By Neighborhood
+```
+/userapi/city/{shardId}/avatars/neighborhood/{nhoodId}
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `shardId` | `integer` | The value of `shard_id` in `fso_shards` for a city. This will likely always be `1`. |
+| `nhoodId` | `integer` | The value of `neighborhood_id` in `fso_neighborhoods` for a neighborhood. |
+
+#### Response
+```json
+{
+  "avatars": [
+    {
+      "avatar_id": 887,
+      "shard_id": 1,
+      "name": "burglar cop",
+      "gender": 0,
+      "date": 1486420929,
+      "description": "  the law is a suggestion\r\n          but its a pretty good one tbh\r\n\r\n                                                     -me\r\n\r\ndont freak out if im just standing there starving im probably developing something worth dying for\r\n",
+      "current_job": 5,
+      "mayor_nhood": null
+    }
+  ]
+}
+```
+#### Live Response
+<https://api.freeso.org/userapi/city/1/avatars/neighborhood/54>
+
+### Get Online Avatars
+```
+/userapi/avatars/online
+```
+
+#### Response
+```json
+{
+  "avatars_online_count": 1,
+  "avatars": [
+    {
+      "avatar_id": 1,
+      "name": "burglar cop",
+      "privacy_mode": 0,
+      "location": 13828398
+    }
+  ]
+}
+```
+#### Live Response
+<https://api.freeso.org/userapi/avatars/online>
+
+## Avatar
+### Get Avatar By ID
+```
+/userapi/avatars/{avatarId}
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `avatarId` | `integer` | The value of `avatar_id` in `fso_avatars` for an avatar. |
+
+#### Response
+```json
+{
+  "avatar_id": 887,
+  "shard_id": 1,
+  "name": "burglar cop",
+  "gender": 0,
+  "date": 1486420929,
+  "description": "  the law is a suggestion\r\n          but its a pretty good one tbh\r\n\r\n                                                     -me\r\n\r\ndont freak out if im just standing there starving im probably developing something worth dying for\r\n",
+  "current_job": 5,
+  "mayor_nhood": null
+}
+```
+#### Live Response
+<https://api.freeso.org/userapi/avatars/887>
+
+### Get Avatar By Name
+```
+/userapi/city/{shardId}/avatars/name/{avatarName}
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `shardId` | `integer` | The value of `shard_id` in `fso_shards` for a city. This will likely always be `1`. |
+| `avatarName` | `string` | The value of `name` in `fso_avatars` for an avatar. **Warning: Make sure this string is URL encoded** |
+
+#### Response
+```json
+{
+  "avatar_id": 887,
+  "shard_id": 1,
+  "name": "burglar cop",
+  "gender": 0,
+  "date": 1486420929,
+  "description": "  the law is a suggestion\r\n          but its a pretty good one tbh\r\n\r\n                                                     -me\r\n\r\ndont freak out if im just standing there starving im probably developing something worth dying for\r\n",
+  "current_job": 5,
+  "mayor_nhood": null
+}
+```
+#### Live Response
+<https://api.freeso.org/userapi/city/1/avatars/burglar%20cop>
 
 ## Lots
 ### Get Lots
@@ -204,148 +348,61 @@ Use [city.json](#cityjson) to retrieve all lots.
 #### Live Response
 <https://api.freeso.org/userapi/city/1/lots/name/M.O.M.I.%20Headquarters>
 
-## Avatars
-### Get Avatars By Page
+## Top 100
+### Get All Top 100s
 ```
-/userapi/city/{shardId}/avatars/page/{pageNum}
+/userapi/city/{shardId}/lots/top100/all
 ```
 
 #### Parameters
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `shardId` | `integer` | The value of `shard_id` in `fso_shards` for a city. This will likely always be `1`. |
-| `pageNum` | `integer` | The page of avatars you'd like to request. pageNum `1` will give you the total number of pages. |
 
 #### Response
 ```json
 {
-  "page": 1,
-  "total_pages": 1,
-  "total_avatars": 1,
-  "avatars_on_page": 1,
-  "avatars": [
+  "lots": [
     {
-      "avatar_id": 887,
+      "category": 5,
+      "rank": 1,
       "shard_id": 1,
-      "name": "burglar cop",
-      "gender": 0,
-      "date": 1486420929,
-      "description": "  the law is a suggestion\r\n          but its a pretty good one tbh\r\n\r\n                                                     -me\r\n\r\ndont freak out if im just standing there starving im probably developing something worth dying for\r\n",
-      "current_job": 5,
-      "mayor_nhood": null
+      "lot_name": "M.O.M.I. Headquarters",
+      "lot_location": 13828398
     }
   ]
 }
 ```
 #### Live Response
-<https://api.freeso.org/userapi/city/1/avatars/page/1>
+<https://api.freeso.org/userapi/city/1/lots/top100/all>
 
-### Get Avatars By Neighborhood
+### Get Top 100 By Category
 ```
-/userapi/city/{shardId}/avatars/neighborhood/{nhoodId}
+/userapi/city/{shardId}/lots/top100/category/{lotCategory}
 ```
 
 #### Parameters
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `shardId` | `integer` | The value of `shard_id` in `fso_shards` for a city. This will likely always be `1`. |
-| `nhoodId` | `integer` | The value of `neighborhood_id` in `fso_neighborhoods` for a neighborhood. |
+| `lotCategory` | `integer` | The category type (1-11) |
 
 #### Response
 ```json
 {
-  "avatars": [
+  "lots": [
     {
-      "avatar_id": 887,
+      "category": 5,
+      "rank": 1,
       "shard_id": 1,
-      "name": "burglar cop",
-      "gender": 0,
-      "date": 1486420929,
-      "description": "  the law is a suggestion\r\n          but its a pretty good one tbh\r\n\r\n                                                     -me\r\n\r\ndont freak out if im just standing there starving im probably developing something worth dying for\r\n",
-      "current_job": 5,
-      "mayor_nhood": null
+      "lot_name": "M.O.M.I. Headquarters",
+      "lot_location": 13828398
     }
   ]
 }
 ```
 #### Live Response
-<https://api.freeso.org/userapi/city/1/avatars/neighborhood/54>
-
-### Get Online Avatars
-```
-/userapi/avatars/online
-```
-
-#### Response
-```json
-{
-  "avatars_online_count": 1,
-  "avatars": [
-    {
-      "avatar_id": 1,
-      "name": "burglar cop",
-      "privacy_mode": 0,
-      "location": 13828398
-    }
-  ]
-}
-```
-#### Live Response
-<https://api.freeso.org/userapi/avatars/online>
-
-## Avatar
-### Get Avatar By ID
-```
-/userapi/avatars/{avatarId}
-```
-
-#### Parameters
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| `avatarId` | `integer` | The value of `avatar_id` in `fso_avatars` for an avatar. |
-
-#### Response
-```json
-{
-  "avatar_id": 887,
-  "shard_id": 1,
-  "name": "burglar cop",
-  "gender": 0,
-  "date": 1486420929,
-  "description": "  the law is a suggestion\r\n          but its a pretty good one tbh\r\n\r\n                                                     -me\r\n\r\ndont freak out if im just standing there starving im probably developing something worth dying for\r\n",
-  "current_job": 5,
-  "mayor_nhood": null
-}
-```
-#### Live Response
-<https://api.freeso.org/userapi/avatars/887>
-
-### Get Avatar By Name
-```
-/userapi/city/{shardId}/avatars/name/{avatarName}
-```
-
-#### Parameters
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| `shardId` | `integer` | The value of `shard_id` in `fso_shards` for a city. This will likely always be `1`. |
-| `avatarName` | `string` | The value of `name` in `fso_avatars` for an avatar. **Warning: Make sure this string is URL encoded** |
-
-#### Response
-```json
-{
-  "avatar_id": 887,
-  "shard_id": 1,
-  "name": "burglar cop",
-  "gender": 0,
-  "date": 1486420929,
-  "description": "  the law is a suggestion\r\n          but its a pretty good one tbh\r\n\r\n                                                     -me\r\n\r\ndont freak out if im just standing there starving im probably developing something worth dying for\r\n",
-  "current_job": 5,
-  "mayor_nhood": null
-}
-```
-#### Live Response
-<https://api.freeso.org/userapi/city/1/avatars/burglar%20cop>
+<https://api.freeso.org/userapi/city/1/lots/top100/category/5>
 
 ## Neighborhoods
 ### Get Neighborhoods
