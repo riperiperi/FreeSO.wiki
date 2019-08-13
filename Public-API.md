@@ -13,6 +13,9 @@
         1. [Get All Avatars By Page](#get-all-avatars-by-page)
         2. [Get All Avatars By Neighborhood](#get-all-avatars-by-neighborhood)
         3. [Get All Online Avatars](#get-all-online-avatars)
+    4. [Avatar](#avatar)
+        1. [Get Avatar By ID](#get-avatar-by-id)
+        2. [Get Avatar By Name](#get-avatar-by-name)
     4. [Top 100](#top-100)
     5. [Neighborhoods](#neighborhoods)
         1. [Get All Neighborhoods](#get-all-neighborhoods)
@@ -26,7 +29,6 @@
         1. [city.json](#cityjson)
     11. [Media](#media)
         1. [Get Lot Thumbnail](#get-lot-thumbnail)
-
 13. [Extending The API](#extending-the-api)
 14. [Notable Projects Using The API](#notable-projects-using-the-api)
 
@@ -164,7 +166,7 @@ Use [city.json](#cityjson) to retrieve all lots.
 }
 ```
 #### Live Response
-https://api.freeso.org/userapi/city/1/lots/location/13828398
+<https://api.freeso.org/userapi/city/1/lots/location/13828398>
 
 ### Get Lot By Name
 ```
@@ -196,7 +198,7 @@ https://api.freeso.org/userapi/city/1/lots/location/13828398
 }
 ```
 #### Live Response
-https://api.freeso.org/userapi/city/1/lots/name/M.O.M.I.%20Headquarters
+<https://api.freeso.org/userapi/city/1/lots/name/M.O.M.I.%20Headquarters>
 
 ## Avatars
 ### Get All Avatars By Page
@@ -219,11 +221,11 @@ https://api.freeso.org/userapi/city/1/lots/name/M.O.M.I.%20Headquarters
   "avatars_on_page": 1,
   "avatars": [
     {
-      "avatar_id": 1,
+      "avatar_id": 887,
       "shard_id": 1,
       "name": "burglar cop",
       "gender": 0,
-      "date": 1483660800,
+      "date": 1486420929,
       "description": "  the law is a suggestion\r\n          but its a pretty good one tbh\r\n\r\n                                                     -me\r\n\r\ndont freak out if im just standing there starving im probably developing something worth dying for\r\n",
       "current_job": 5,
       "mayor_nhood": null
@@ -250,11 +252,11 @@ https://api.freeso.org/userapi/city/1/lots/name/M.O.M.I.%20Headquarters
 {
   "avatars": [
     {
-      "avatar_id": 1,
+      "avatar_id": 887,
       "shard_id": 1,
       "name": "burglar cop",
       "gender": 0,
-      "date": 1483660800,
+      "date": 1486420929,
       "description": "  the law is a suggestion\r\n          but its a pretty good one tbh\r\n\r\n                                                     -me\r\n\r\ndont freak out if im just standing there starving im probably developing something worth dying for\r\n",
       "current_job": 5,
       "mayor_nhood": null
@@ -269,8 +271,6 @@ https://api.freeso.org/userapi/city/1/lots/name/M.O.M.I.%20Headquarters
 ```
 /userapi/avatars/online
 ```
-
-
 
 #### Response
 ```json
@@ -289,6 +289,60 @@ https://api.freeso.org/userapi/city/1/lots/name/M.O.M.I.%20Headquarters
 #### Live Response
 <https://api.freeso.org/userapi/avatars/online>
 
+## Avatar
+### Get Avatar By ID
+```
+/userapi/avatars/{avatarId}
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `avatarId` | `integer` | The value of `avatar_id` in `fso_avatars` for an avatar. |
+
+#### Response
+```json
+{
+  "avatar_id": 887,
+  "shard_id": 1,
+  "name": "burglar cop",
+  "gender": 0,
+  "date": 1486420929,
+  "description": "  the law is a suggestion\r\n          but its a pretty good one tbh\r\n\r\n                                                     -me\r\n\r\ndont freak out if im just standing there starving im probably developing something worth dying for\r\n",
+  "current_job": 5,
+  "mayor_nhood": null
+}
+```
+#### Live Response
+<https://api.freeso.org/userapi/avatars/887>
+
+### Get Avatar By Name
+```
+/userapi/city/{shardId}/avatars/name/{avatarName}
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `shardId` | `integer` | The value of `shard_id` in `fso_shards` for a city. This will likely always be `1`. |
+| `avatarName` | `string` | The value of `name` in `fso_avatars` for an avatar. **Warning: Make sure this string is URL encoded** |
+
+#### Response
+```json
+{
+  "avatar_id": 887,
+  "shard_id": 1,
+  "name": "burglar cop",
+  "gender": 0,
+  "date": 1486420929,
+  "description": "  the law is a suggestion\r\n          but its a pretty good one tbh\r\n\r\n                                                     -me\r\n\r\ndont freak out if im just standing there starving im probably developing something worth dying for\r\n",
+  "current_job": 5,
+  "mayor_nhood": null
+}
+```
+#### Live Response
+<https://api.freeso.org/userapi/city/1/avatars/burglar%20cop>
+
 ## Neighborhoods
 ### Get All Neighborhoods
 ```
@@ -305,7 +359,7 @@ https://api.freeso.org/userapi/city/1/lots/name/M.O.M.I.%20Headquarters
 {
   "neighborhoods": [
     {
-      "neighborhood_id: 54,
+      "neighborhood_id": 54,
       "name": "D.A.M.N.",
       "description": "Fully known as the D.A.D.D.I. And M.O.M.I. Neighborhood. The home of the Sunrise Crater government, who have the final say over all decisions and neighborhoods despite never being elected.\r\n\r\nFamous for its huge annual events, incredibly high rate of arson and non-existent firefighter response, this location has a higher mortality rate for visitors than any other mountain on the planet.",
       "color": 0,
@@ -335,7 +389,7 @@ https://api.freeso.org/userapi/city/1/lots/name/M.O.M.I.%20Headquarters
 #### Response
 ```json
 {
-  "neighborhood_id: 54,
+  "neighborhood_id": 54,
   "name": "D.A.M.N.",
   "description": "Fully known as the D.A.D.D.I. And M.O.M.I. Neighborhood. The home of the Sunrise Crater government, who have the final say over all decisions and neighborhoods despite never being elected.\r\n\r\nFamous for its huge annual events, incredibly high rate of arson and non-existent firefighter response, this location has a higher mortality rate for visitors than any other mountain on the planet.",
   "color": 0,
@@ -362,7 +416,7 @@ https://api.freeso.org/userapi/city/1/lots/name/M.O.M.I.%20Headquarters
 #### Response
 ```json
 {
-  "neighborhood_id: 54,
+  "neighborhood_id": 54,
   "name": "D.A.M.N.",
   "description": "Fully known as the D.A.D.D.I. And M.O.M.I. Neighborhood. The home of the Sunrise Crater government, who have the final say over all decisions and neighborhoods despite never being elected.\r\n\r\nFamous for its huge annual events, incredibly high rate of arson and non-existent firefighter response, this location has a higher mortality rate for visitors than any other mountain on the planet.",
   "color": 0,
@@ -375,6 +429,99 @@ https://api.freeso.org/userapi/city/1/lots/name/M.O.M.I.%20Headquarters
 ```
 #### Live Response
 <https://api.freeso.org/userapi/neighborhoods/D.A.M.N.>
+
+## Bulletins
+### Get All Bulletins By Neighborhood
+```
+/userapi/neighborhood/{nhoodId}/bulletins
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `nhoodId` | `integer` | The value of `neighborhood_id` in `fso_neighborhoods` for a neighborhood. |
+
+#### Response
+```json
+{
+  "bulletins": [
+    {
+      "bulletin_id": 241,
+      "neighborhood_id": 54,
+      "avatar_id": 887,
+      "title": "Why are we still here?",
+      "body": "Just to Suffer?",
+      "date": 1561318161,
+      "flags": 0,
+      "lot_id": 13828399,
+      "type": 0
+    }
+  ]
+}
+```
+#### Live Response
+<https://api.freeso.org/userapi/neighborhood/54/bulletins>
+
+### Get Bulletins By Type
+```
+/userapi/neighborhood/{nhoodId}/bulletins/type/{bulletinType}
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `nhoodId` | `integer` | The value of `neighborhood_id` in `fso_neighborhoods` for a neighborhood. |
+| `bulletinType` | `integer` | `0` - Mayor posts, `1` - System messages, `2` - Community posts |
+
+#### Response
+```json
+{
+  "bulletins": [
+    {
+      "bulletin_id": 241,
+      "neighborhood_id": 54,
+      "avatar_id": 887,
+      "title": "Why are we still here?",
+      "body": "Just to Suffer?",
+      "date": 1561318161,
+      "flags": 0,
+      "lot_id": 13828399,
+      "type": 0
+    }
+  ]
+}
+```
+#### Live Response
+<https://api.freeso.org/userapi/neighborhood/1/bulletins/type/0>
+
+## Bulletin
+### Get Bulletin By ID
+```
+/userapi/neighborhood/{nhoodId}/bulletins/{bulletinId}
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `nhoodId` | `integer` | The value of `neighborhood_id` in `fso_neighborhoods` for a neighborhood. |
+| `bulletinId` | `integer` | The value of `bulletin_id` in `fso_bulletin_posts` for a bulletin. |
+
+#### Response
+```json
+{
+  "bulletin_id": 241,
+  "neighborhood_id": 54,
+  "avatar_id": 887,
+  "title": "Why are we still here?",
+  "body": "Just to Suffer?",
+  "date": 1561318161,
+  "flags": 0,
+  "lot_id": 13828399,
+  "type": 0
+}
+```
+#### Live Response
+https://api.freeso.org/userapi/neighborhood/54/bulletins/241
 
 ## City
 ### city.json
@@ -433,9 +580,9 @@ Returns every reserved lot, its name, online lots, and all online lot's populati
 | `lotLocation` | `integer` | The location of a reserved lot. |
 
 #### Response
-![Sunrise Crater Town Hall thumbnail](https://api.freeso.org/userapi/city/1/13828397.png)
+![M.O.M.I. Headquarters thumbnail](https://api.freeso.org/userapi/city/1/13828398.png)
 #### Live Response
-<https://api.freeso.org/userapi/city/1/13828397.png>
+<https://api.freeso.org/userapi/city/1/13828398.png>
 
 ***
 
