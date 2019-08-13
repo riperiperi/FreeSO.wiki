@@ -532,7 +532,7 @@ Use [city.json](#cityjson) to retrieve all lots.
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `nhoodId` | `integer` | The value of `neighborhood_id` in `fso_neighborhoods` for a neighborhood. |
-| `bulletinType` | `integer` | `0` - Mayor posts, `1` - System messages, `2` - Community posts |
+| `bulletinType` | `integer` | `0` - Mayor posts, `1` - System messages, `2` - Community posts. **Warning: System messages may reference game assets instead of providing a human readable bulletin.** |
 
 #### Response
 ```json
