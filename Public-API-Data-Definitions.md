@@ -18,7 +18,7 @@ If something about the data is confusing: try [searching the repository](https:/
 ```
 created_date: 1518961270
 ```
-All dates returned by the public API are in [Unix time](https://en.wikipedia.org/wiki/Unix_time). This is the number of seconds since 1970-01-01 00:00:00.
+All dates returned by the public API are in [Unix time](https://en.wikipedia.org/wiki/Unix_time). This is the number of seconds since 1970-01-01 00:00:00 UTC.
 
 ## Jobs
 ```
