@@ -76,13 +76,6 @@ skill_mode: 0
 
 2 - Skill Gameplay Disabled
 
-0 - Skill Gameplay Enabled
-
-1 - Visitor Skills Disabled
-
-2 - Skill Gameplay Disabled
-
-
 ## Admit Modes
 ```
 admit_mode: 1
