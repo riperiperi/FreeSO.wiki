@@ -226,7 +226,7 @@ Use [city.json](#cityjson) to retrieve all lots.
 
 ### Get Online Lots
 ```
-/userapi/city/{shardId}/online
+/userapi/city/{shardId}/lots/online
 ```
 
 #### Parameters
