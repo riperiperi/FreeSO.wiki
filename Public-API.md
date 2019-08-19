@@ -6,6 +6,7 @@
         2. [Get Avatars By Neighborhood](#get-avatars-by-neighborhood)
         3. [Get Online Avatars](#get-online-avatars)
         4. [Get Avatars By IDs](#get-avatars-by-ids)
+        5. [Get Avatars By User ID (Protected)](#get-avatars-by-user-id-protected)
     2. [Avatar](#avatar)
         1. [Get Avatar By ID](#get-avatar-by-id)
         2. [Get Avatar By Name](#get-avatar-by-name)
@@ -32,9 +33,11 @@
         1. [Get Bulletin By ID](#get-bulletin-by-id)
     10. [Election](#election)
         1. [Get Election By Neighborhood](#get-election-by-neighborhood)
-    11. [City](#city)
+    11. [OAuth](#oauth)
+        1. [Get Token](#get-token)
+    12. [City](#city)
         1. [city.json](#cityjson)
-    12. [Media](#media)
+    13. [Media](#media)
         1. [Get Lot Thumbnail](#get-lot-thumbnail)
 3. [Extending The API](#extending-the-api)
 4. [Notable Projects Using The API](#notable-projects-using-the-api)
@@ -175,6 +178,32 @@ Feel free to update missing/incorrect information by [editing this page](https:/
 ```
 #### Live Response
 <https://api.freeso.org/userapi/avatars?ids=887,30363>
+
+### Get Avatars By User ID (Protected)
+```
+/userapi/user/avatars
+```
+Returns an array of the avatars associated with a User ID. Requires a [valid token](#get-token) for authorization.
+
+#### Response
+```json
+{
+  "avatars": [
+    {
+      "avatar_id": 887,
+      "shard_id": 1,
+      "name": "burglar cop",
+      "gender": 0,
+      "date": 1486420929,
+      "description": "  the law is a suggestion\n          but its a pretty good one tbh\r\n\r\n                                                     -me\r\n\ndont freak out if im just standing there starving im probably developing something worth dying for\n",
+      "current_job": 5,
+      "mayor_nhood": null
+    }
+  ]
+}
+```
+#### Live Response
+Send a GET request using something like [Postman](https://www.getpostman.com/downloads/) with an authorization header of type bearer token and a [valid token](#get-token) to <https://api.freeso.org/userapi/user/avatars>
 
 ## Avatar
 ### Get Avatar By ID
@@ -731,6 +760,30 @@ Feel free to update missing/incorrect information by [editing this page](https:/
 ```
 #### Live Response
 <https://api.freeso.org/userapi/neighborhood/54/elections>
+
+## OAuth
+### Get Token
+```
+/userapi/oauth/token
+```
+> Warning: Access to this endpoint may be restricted by URL/IP at any time.
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `username` | `string` | The value of `neighborhood_id` in `fso_neighborhoods` for a neighborhood. |
+| `password` | `string` | The value of `neighborhood_id` in `fso_neighborhoods` for a neighborhood. |
+| `permission_level` | `integer` | The level of account access requested for the token (1-4). 1 - Read, 2 - Update, 3 - Write, 4 - Delete |
+
+#### Response
+```json
+{
+  "access_token": "ROoPRE007bqYBABGylS3TJREv8kOh49E6z7Qa2wXBryCxcRn8NFWrV48SNTKVL1K7wkwAEsqeKMHoIi6F4WOkZYUiKZ8ar0II3JqOZB9db3rgfHpZELcYvsCNM0CBy4pIaofhnoj2qI4JVy7mq27i9O0ZiIMLB9JLksxsmMAMefm8482VU5RjhDQRX16jFNjoEK8Rtb3rBJq340LCeAA9XOgnisG4iwjeaK1zjgU93i8VCe1GTpCowS5C9UX2",
+  "expires_in": 3600
+}
+```
+#### Live Response:
+Send a `form-data` POST containing the parameters using something like [Postman](https://www.getpostman.com/downloads/) to <https://api.freeso.org/userapi/oauth/token>
 
 ## City
 ### city.json
