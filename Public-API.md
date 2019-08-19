@@ -5,6 +5,7 @@
         1. [Get Avatars By Page](#get-avatars-by-page)
         2. [Get Avatars By Neighborhood](#get-avatars-by-neighborhood)
         3. [Get Online Avatars](#get-online-avatars)
+        4. [Get Avatars By IDs](#get-avatars-by-ids)
     2. [Avatar](#avatar)
         1. [Get Avatar By ID](#get-avatar-by-id)
         2. [Get Avatar By Name](#get-avatar-by-name)
@@ -51,14 +52,14 @@ The live server API, `api.freeso.org` can be accessed via HTTP or HTTPS. You sho
 ## Avatars
 ### Get Avatars By Page
 ```
-/userapi/city/{shardId}/avatars/page/{pageNum}
+/userapi/city/{shardId}/avatars/page/{pageNum}?avatars_on_page={avatarsPerPage}
 ```
 
 #### Parameters
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `shardId` | `integer` | The value of `shard_id` in `fso_shards` for a city. This will likely always be `1`. |
-| `pageNum` | `integer` | The page of avatars you'd like to request. pageNum `1` will give you the total number of pages. |
+| `pageNum` | `integer` | The page of avatars you'd like to request. pageNum `1` will give you the total number of pages. | `avatarsPerPage` | `integer` (Optional) | The number of avatars to return per page. Default is `100`, max is `500`. |
 
 #### Response
 ```json
@@ -117,8 +118,13 @@ The live server API, `api.freeso.org` can be accessed via HTTP or HTTPS. You sho
 
 ### Get Online Avatars
 ```
-/userapi/avatars/online
+/userapi/avatars/online?compact={compactBool}
 ```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `compact` | `boolean` (Optional) | Compact returns `avatars_online_count` and an empty `avatars` array. Default is false. |
 
 #### Response
 ```json
@@ -136,6 +142,36 @@ The live server API, `api.freeso.org` can be accessed via HTTP or HTTPS. You sho
 ```
 #### Live Response
 <https://api.freeso.org/userapi/avatars/online>
+
+### Get Avatars By IDs
+```
+/userapi/avatars/?ids={avatarIds}
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `avatarIds` | `string` | A list of `avatar_id`s from `fso_avatars` separated by commas. |
+
+#### Response
+```json
+{
+  "avatars": [
+    {
+      "avatar_id": 887,
+      "shard_id": 1,
+      "name": "burglar cop",
+      "gender": 0,
+      "date": 1486420929,
+      "description": "  the law is a suggestion\n          but its a pretty good one tbh\r\n\r\n                                                     -me\r\n\ndont freak out if im just standing there starving im probably developing something worth dying for\n",
+      "current_job": 5,
+      "mayor_nhood": null
+    }
+  ]
+}
+```
+#### Live Response
+<https://api.freeso.org/userapi/avatars?ids=887,30363>
 
 ## Avatar
 ### Get Avatar By ID
