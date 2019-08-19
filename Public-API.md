@@ -10,7 +10,7 @@
         1. [Get Avatar By ID](#get-avatar-by-id)
         2. [Get Avatar By Name](#get-avatar-by-name)
     3. [Lots](#lots)
-        1. [Get Lots](#get-lots)
+        1. [Get Lots By Page](#get-lots-by-page)
         2. [Get Lots By Neighborhood](#get-lots-by-neighborhood)
         3. [Get Online Lots](#get-online-lots)
     4. [Lot](#lot)
@@ -44,6 +44,8 @@ This document describes the resources that make up FreeSO's public API. It is cu
 
 The live server API, `api.freeso.org` can be accessed via HTTP or HTTPS. You should use HTTPS to access the live server API unless absolutely necessary. This documentation will include examples using the live server, but if you are building and testing new API features in a dev build, just replace `api.freeso.org` with whatever your API URL is (ex. `localhost:9000/userapi/city/1/city.json`).
 
+Feel free to update missing/incorrect information by [editing this page](https://github.com/riperiperi/FreeSO/wiki/Public-API/_edit).
+
 **For more information about some of the data returned by the API, please see [Public API Data Definitions](https://github.com/riperiperi/FreeSO/wiki/Public-API-Data-Definitions)**
 
 ***
@@ -59,7 +61,8 @@ The live server API, `api.freeso.org` can be accessed via HTTP or HTTPS. You sho
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `shardId` | `integer` | The value of `shard_id` in `fso_shards` for a city. This will likely always be `1`. |
-| `pageNum` | `integer` | The page of avatars you'd like to request. pageNum `1` will give you the total number of pages. | `avatarsPerPage` | `integer` (Optional) | The number of avatars to return per page. Default is `100`, max is `500`. |
+| `pageNum` | `integer` | The page of avatars you'd like to request. pageNum `1` will give you the total number of pages. |
+| `avatarsPerPage` | `integer` (Optional) | The number of avatars to return per page. Default is `100`, max is `500`. |
 
 #### Response
 ```json
@@ -237,7 +240,8 @@ The live server API, `api.freeso.org` can be accessed via HTTP or HTTPS. You sho
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `shardId` | `integer` | The value of `shard_id` in `fso_shards` for a city. This will likely always be `1`. |
-| `pageNum` | `integer` | The page of lots you'd like to request. pageNum `1` will give you the total number of pages. | `lotsPerPage` | `integer` (Optional) | The number of lots to return per page. Default is `100`, max is `500`. |
+| `pageNum` | `integer` | The page of lots you'd like to request. pageNum `1` will give you the total number of pages. |
+| `lotsPerPage` | `integer` (Optional) | The number of lots to return per page. Default is `100`, max is `500`. |
 
 #### Response
 ```json
@@ -735,7 +739,7 @@ The live server API, `api.freeso.org` can be accessed via HTTP or HTTPS. You sho
 ```
 Returns every reserved lot, its name, online lots, and all online lot's populations.
 
-> **Warning:** This endpoint may be deprecated in favor of recent API additions. You should only use this endpoint if you need every reserved lot.
+> **Warning:** This endpoint may be deprecated in favor of recent API additions. You should migrate existing projects to use them.
 
 #### Parameters
 | Name | Type | Description |
