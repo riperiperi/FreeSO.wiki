@@ -228,8 +228,40 @@ The live server API, `api.freeso.org` can be accessed via HTTP or HTTPS. You sho
 <https://api.freeso.org/userapi/city/1/avatars/burglar%20cop>
 
 ## Lots
-### Get Lots
-Use [city.json](#cityjson) to retrieve all lots.
+### Get Lots By Page
+```
+/userapi/city/{shardId}/lots/page/{pageNum}?lots_on_page={lotsPerPage}
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `shardId` | `integer` | The value of `shard_id` in `fso_shards` for a city. This will likely always be `1`. |
+| `pageNum` | `integer` | The page of lots you'd like to request. pageNum `1` will give you the total number of pages. | `lotsPerPage` | `integer` (Optional) | The number of lots to return per page. Default is `100`, max is `500`. |
+
+#### Response
+```json
+{
+  "page": 1,
+  "total_pages": 1,
+  "total_lots": 1,
+  "lots_on_page": 1,
+  "lots": [
+    {
+      "lot_id": 6852,
+      "location": 13828398,
+      "name": "M.O.M.I. Headquarters",
+      "description": "",
+      "category": 5,
+      "admit_mode": 3,
+      "neighborhood_id": 54,
+      "avatars_in_lot": 0
+    }
+  ]
+}
+```
+#### Live Response
+<https://api.freeso.org/userapi/city/1/avatars/page/1>
 
 ### Get Lots By Neighborhood
 ```
@@ -247,10 +279,12 @@ Use [city.json](#cityjson) to retrieve all lots.
 {
   "lots": [
     {
+      "lot_id": 6852,
       "location": 13828398,
       "name": "M.O.M.I. Headquarters",
       "description": "",
       "category": 5,
+      "admit_mode": 3,
       "neighborhood_id": 54,
       "avatars_in_lot": 0
     }
@@ -262,13 +296,14 @@ Use [city.json](#cityjson) to retrieve all lots.
 
 ### Get Online Lots
 ```
-/userapi/city/{shardId}/lots/online
+/userapi/city/{shardId}/lots/online?compact={compactBool}
 ```
 
 #### Parameters
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | `shardId` | `integer` | The value of `shard_id` in `fso_shards` for a city. This will likely always be `1`. |
+| `compactBool` | `boolean` (Optional) | Compact returns `total_lots_online`, `total_avatars_in_lots_online` and an empty `lots` array. Default is false. |
 
 #### Response
 ```json
@@ -290,6 +325,43 @@ Use [city.json](#cityjson) to retrieve all lots.
 #### Live Response
 <https://api.freeso.org/userapi/city/1/lots/online>
 
+### Get Lots By IDs
+```
+/userapi/lots?ids={lotIds}
+```
+
+#### Parameters
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| `lotIds` | `string` | A list of `lot_id`s from `fso_lots` separated by commas. |
+
+#### Response
+```json
+{
+  "lots": [
+    {
+      "lot_id": 6852,
+      "shard_id": 1,
+      "owner_id": 887,
+      "roommates": [
+        887
+      ],
+      "location": 13828398,
+      "name": "M.O.M.I. Headquarters",
+      "description": "",
+      "location": 13828398,
+      "neighborhood_id": 54,
+      "created_date": 1518961270,
+      "category": 5,
+      "skill_mode": 0,
+      "admit_mode": 1
+    }
+  ]
+}
+```
+#### Live Response
+<https://api.freeso.org/userapi/lots?ids=6852,6634>
+
 ## Lot
 ### Get Lot By ID
 ```
@@ -304,6 +376,7 @@ Use [city.json](#cityjson) to retrieve all lots.
 #### Response
 ```json
 {
+  "lot_id": 6852,
   "shard_id": 1,
   "owner_id": 887,
   "roommates": [
@@ -320,7 +393,7 @@ Use [city.json](#cityjson) to retrieve all lots.
 }
 ```
 #### Live Response
-<https://api.freeso.org/userapi/lots/6634>
+<https://api.freeso.org/userapi/lots/6852>
 
 ### Get Lot By Location
 ```
@@ -336,6 +409,7 @@ Use [city.json](#cityjson) to retrieve all lots.
 #### Response
 ```json
 {
+  "lot_id": 6852,
   "shard_id": 1,
   "owner_id": 887,
   "roommates": [
@@ -368,6 +442,7 @@ Use [city.json](#cityjson) to retrieve all lots.
 #### Response
 ```json
 {
+  "lot_id": 6852,
   "shard_id": 1,
   "owner_id": 887,
   "roommates": [
@@ -406,7 +481,8 @@ Use [city.json](#cityjson) to retrieve all lots.
       "rank": 1,
       "shard_id": 1,
       "lot_name": "M.O.M.I. Headquarters",
-      "lot_location": 13828398
+      "lot_location": 13828398,
+      "lot_id": 6852
     }
   ]
 }
@@ -434,7 +510,8 @@ Use [city.json](#cityjson) to retrieve all lots.
       "rank": 1,
       "shard_id": 1,
       "lot_name": "M.O.M.I. Headquarters",
-      "lot_location": 13828398
+      "lot_location": 13828398,
+      "lot_id": 6852
     }
   ]
 }
