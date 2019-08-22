@@ -294,7 +294,7 @@ Send a GET request using something like [Postman](https://www.getpostman.com/dow
 }
 ```
 #### Live Response
-<https://api.freeso.org/userapi/city/1/avatars/page/1>
+<https://api.freeso.org/userapi/city/1/lots/page/1>
 
 ### Get Lots By Neighborhood
 ```
