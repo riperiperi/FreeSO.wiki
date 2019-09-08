@@ -64,14 +64,14 @@ Go to frame 0, select all the keyframes and delete them (assuming you want a bla
 
 To move the avatar while animating, make sure you are in pose mode and have selected all the bones! Do not move the armature in Object Mode, as its tranformations are technically outside the armature, so cannot be animated. Note that moving and rotating the armature entirely (not animated) will apply to the root bone automatically on import, so feel free to adjust the base position and rotation that way.
 
-[An example animation in the Action Editor](https://i.imgur.com/qsQStEk.png)
+![An example animation in the Action Editor](https://i.imgur.com/qsQStEk.png)
 
 Remember that (0,0,0) is always treated as the avatar's position. When you are animating for an object, place the object RELATIVE to the position the avatar is in during use (eg. what slot they go to).
 
 # Importing New Animations
 First you'll want to export your animation from Blender. Use the (.gltf) exporter, but remember to tick "custom properties" in the exporter options. You'll suffer a lot less exporting as (.glb), though if you wish to debug the gltf json I'd recommend glTF + external textures.
 
-[Animation Export Properties](https://i.imgur.com/S4dDGLp.png)
+![Animation Export Properties](https://i.imgur.com/S4dDGLp.png)
 
 The next step is to import your animation ingame. Thanks to the Avatar Tool, this is rather simple. Just click "Import glTF scene" and the animations list should populate with the ones in the imported file.
 
