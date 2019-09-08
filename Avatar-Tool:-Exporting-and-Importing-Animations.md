@@ -33,7 +33,8 @@ If there are multiple animations in the file, timeprops will apply to all of the
 
 `a2o-standing-loop/1000/xevt` = 100.0
 
-![Timeprops](blob:https://imgur.com/6f55900e-8d3e-4339-95e6-d8aee401d00b)
+![Timeprops](https://i.imgur.com/kpII47u.png)
+
 Above is an example of some timeprops in blender as the scene's custom properties for the animation `a2o-pupang-smokears`. Note that blender forcibly sorts custom properties alphabetically, which can result in some weird orders relating to the timestamp. The order cannot be changed manually, so be careful when modifying existing events (make sure you've selected the right one)
 ## Timeprop types:
 ### `xevt` = (number)
