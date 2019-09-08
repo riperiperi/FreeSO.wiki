@@ -5,9 +5,13 @@ Want to examine or tweak an existing animation in blender? Open up the Avatar To
 
 (Avatar Tool TODO, with screenshots)
 
-In Blender, you'll want to make a default project with the correct animation framerate. By default, animations in blender run at 24fps - you'll want to change this to `36fps`. Why so specific? That is the framerate that animations in The Sims 1 use. It's essentially 30 frames out of 50 per second - I'm not sure how they ended up with this, but it's how FreeSO syncs animation timing with TS1. Make sure your animation starts at frame 0 instead of 1. You can freely change the end frame to whatever you want - FreeSO assumes the animation ends with the final keyframe.
+In Blender, you'll want to make a default project with the correct animation framerate. By default, animations in blender run at 24fps - you'll want to change this to `36fps`. Why so specific? That is the framerate that animations in The Sims 1 use. It's essentially 30 frames out of 50 per second - I'm not sure how they ended up with this, but it's how FreeSO syncs animation timing with TS1. 
 
 Import the glTF you exported from the Avatar Tool from File>Import. The avatar should appear in the scene with the animation you bound.
+
+![Animation Example](https://i.gyazo.com/ca5bfbbae11c68cc99d2e2b62f06f3f4.gif)
+
+Press space to pause/play the animation that's active. Go to Dope Sheet > Action Editor to choose the active animation. Make sure your animation starts at frame 0 instead of 1. You can freely change the end frame to whatever you want - FreeSO assumes the animation ends with the final keyframe.
 
 # Time Properties
 
