@@ -25,7 +25,7 @@ Click on the **green** armature and you will see an option to set Pose Position 
 ![Rest Position or Pose Position](https://i.imgur.com/rycQEVS.png)
 
 ## Creating a new mesh and binding it to the Armature
-Create your mesh as normal, with the Armature in a good default pose. For outfits, this means building the mesh around the armature. For accessories, this means placing the object in the correct place relative to the avatar before you bind it.
+Create your mesh as normal, with the Armature in a the rest pose. For outfits, this means building the mesh around the armature. For accessories, this means placing the object in the correct place relative to the avatar before you bind it.
 
 Remember that due to the way meshes in The Sims work, **each mesh has a strict 1-to-1 mapping with a texture**. That means that bodies MUST use only one texture, heads MUST use a separate one, appearances must use one texture EACH etc.
 
