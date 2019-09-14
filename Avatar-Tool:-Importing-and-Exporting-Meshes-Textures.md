@@ -46,7 +46,7 @@ Select all the vertices in the object, and view the Vertex Groups section of the
 
 ![Cube Hat](https://i.gyazo.com/46094c8f3ee39ec8946fbe46314cf823.gif)
 
-After changing the Armature to use Pose Position, [playing the animation shows the cube bound to the avatar's head. Feel free to bind your mesh to any bone on the avatar, except from the pelvis. (just kidding, but really don't)
+After changing the Armature to use Pose Position, playing the animation shows the cube bound to the avatar's head. Feel free to bind your mesh to any bone on the avatar, except from the pelvis. (just kidding, but really don't)
 
 ### Bone Binding for Outfits
 Outfits are not supported yet. You can still make outfit-like appearances by binding to the armature with automatic weights or painting your own, though I don't know too much about the latter to make a tutorial.
@@ -68,6 +68,8 @@ Once you're done modifying your mesh, you'll want to join it back into the Avata
 In Object Mode, select all your separate meshes and THEN the main mesh. Use `Object>Join (CTRL-J)`, and everything should be together again. Make sure your bone bindings still work by playing your exported animation or moving the bones.
 
 # Importing New Meshes
+**IMPORTANT: Make sure you have joined all your meshes into one, and configured the 1-to-1 material to game-mesh mapping!**
+
 First you'll want to export your scene from Blender. Use the (.gltf) exporter, but remember to tick "custom properties" in the exporter options (mostly for animations). You'll suffer a lot less exporting as (.glb), though if you wish to debug the gltf json I'd recommend glTF + external textures.
 
 ![Export Properties](https://i.imgur.com/S4dDGLp.png)
