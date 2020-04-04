@@ -257,7 +257,7 @@ Send a GET request using something like [Postman](https://www.getpostman.com/dow
 }
 ```
 #### Live Response
-<https://api.freeso.org/userapi/city/1/avatars/burglar%20cop>
+<https://api.freeso.org/userapi/city/1/avatars/name/burglar%20cop>
 
 ## Lots
 ### Get Lots By Page
