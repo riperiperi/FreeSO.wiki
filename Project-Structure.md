@@ -3,7 +3,7 @@ FreeSO is a very complicated project with many different project "groups", and d
 It's recommended that you start working on FreeSO in one specific area, rather than overwhelming yourself by looking at the whole thing.
 
 ## FreeSO Client
-Projects relating directly to the FreeSO Client application, or the Volcanic IDE.
+Projects relating directly to the FreeSO Client application, or the Volcanic IDE. .
 * **FSO.Windows** - Startup project for desktop versions of FreeSO. Contrary to the name, it is also used on Linux and OSX, though it could eventually be replaced with specific builds for those platforms.
 * **FSO.iOS** - Defunct iOS project.
 * **FSO.Droid** - More defunct Android project.
@@ -42,19 +42,29 @@ Typically each VM has a world. Control of displaying this world is done with the
 ## Content Service
 The content service provides access to all of The Sims (1/online) files and file formats, in a way that the game can easily use and understand.
 
-* **FSO.Content**
-* **FSO.Files**
+* **FSO.Files** - File format readers and writers.
+  * **FAR** archives (v1, v3) are essentially archives that contain game resources of many different filetypes, and allow lookup via ID or filename. These are usually compressed. These are scanned when the game first loads, and their data is dynamically streamed into the game as files out of them are requesated.
+  * **Formats.Iff** is where you'll find the most complexity, containing all resources used by the SimAntics engine for houses, objects, walls and floors. 
+    * Iff **Chunks** are specifically formatted data that can be found in an iff file, with a unique identifying id+chunk type combination. These can range from object graphics (SPR2, OBJ2) to object scripts (BHAV, TREE) to TS1 house data (ARRY, OBJM). Each of these chunks are only parsed when they are requested from the iff - before this point they are just in memory.
+    * PIFF is a custom format that allows patches to be applied to IFFs, to either modify data in existing chunks, remove chunks entirely or add new ones. This is the mechanism that allows us to patch existing game resources without redistibuting any of the copyrighted content with our changed file - only the changes are included with the game client.
+
+* **FSO.Content** - Content providers for various parts of the client. From UI to Objects to Sounds, 
+  * Content information can be from multiple sources, FAR (v1, v3) files, the filesystem, packingslips or even sourced at runtime. This information is all loaded when the game starts up (without loading the content itself), so that it can be quickly located and loaded when it is needed later on.
+  * The FAR(1/3)Provider is by far the most used provider class in the game. It uses a TimedReferenceCache that essentially abuses WeakReferences to detect when a game resource has went unused for a long period of time, and unloads it when not needed. This is unfortunately very messy and unstable, so it would be nice to change. Note that basically every class in the game uses the content provider, so you'll have to be careful if making changes to the core of it.
+  * 3D Meshes are also provided using a content provider, though it behaves unlike any other content provider. When a mesh is requested for a given DGRP+OBJD, we check the iff, mesh replace, and mesh cache in order for any existing models to use. When none are available, we fire up the mesh reconstruction by creating a new DGRP3DMesh. This will signal when it is ready via an attached boolean `Rendered` property in each DGRP3DGeometry (until it is ready, the model will be missing ingame. When 3D models are loaded, they are loaded with their textures for _good_, meaning that they can cause you to run out of memory. This is another point that needs improving.
 
 ## Audio
 
-* **FSO.HIT**
+* **FSO.HIT** - HIT is the sound VM that is used in The Sims (1/Online), which aims to hid complex sound logic (handled using a bytecode language) behind simply calling "events" with attached owners. We implement a simple interpreter to play back audio in the same way the original game does, but it is missing a lot of features, and the loading and choosing of events is less than ideal in TSO due to restructuring Maxis did during development (it is better in TS1). 
+  * It is very easy to arbitrarily play a sound event. `HITVM.Get().PlaySoundEvent("event")` is a quick way to play a sound at the default volume without a source (eg. UI sounds).
 
 ## Character Rendering
-Projects used to draw characters ingame.
+Projects used to draw characters ingame. Nowadays, all of the skinning is done on the GPU using vertex shaders, though you might find some remnants of CPU skinning in there.
 * **FSO.Vitaboy** - File formats and structures relating to ingame characters, and the rendering of them.
 * **FSO.Vitaboy.Engine** - A set of classes that can be used to render and animate characters in FreeSO.
 
 ## UI
+A good place to start if you want to add new UI elements to FreeSO.
 * **FSO.Client** - Class library containing all FreeSO specific client behaviour. This is the home of all FreeSO UI elements, screens, controllers and so on. It is essentially the front end for FreeSO.
   * **Screens** are ui elements that command control over the entire game. Only the first few menus count as different screens; as soon as you join the city, you will be using the **CoreGameScreen**. (**SandboxGameScreen** for sandbox mode). Screens contain multiple **Panels**, which can contain more panels and elements.
   * **Controllers** are logic that can be attached to screens and panels to drive game behaviour. Typically, we attach controllers to Screens and Panels that handle interaction with the game servers using connection **Regulators**. These controllers typically handle a subset of actions that a specific panel or screen will do. These can usually be obtained using `UIElement.FindController<T>()`. 
@@ -62,7 +72,9 @@ Projects used to draw characters ingame.
 * **FSO.Patcher** - The patcher utility that the game starts to patch in changes made via updates. These are generated and distributed by the game server, which can provide either "full" or "delta" updates, the latter only containing the files that changed since the last version. Multiple delta updates can be applied in a row, saving the user from redownloading the entire game each time.
 
 ## FSOFacadeWorker
-* **FSOFacadeWorker** - A utility to render 3D lot thumbnails for a FreeSO server. Interacts with its API (given an admin login) to retrieve and load lots that need new 3D thumbnails, then generate and upload them. This project requires graphics acceleration to run, and is likely to run out of memory after a certain number of properties processed due to leaks in the content service, GPU resource mangement and a strict 32 bit memory limit.
+A utility to render 3D lot thumbnails for a FreeSO server. Interacts with its API (given an admin login) to retrieve and load lots that need new 3D thumbnails, then generate and upload them. This project requires graphics acceleration to run, and is likely to run out of memory after a certain number of properties processed due to leaks in the content service, GPU resource mangement and a strict 32 bit memory limit.
+
+For a quick way to view the produced FSOF files, check out https://riperiperi.github.io/FSOFLoader/ .
 
 ## Server
 The meaty part. A lot of this has been split into separate projects so that they can be included in the client without including more ridiculous things like the lot containers.
@@ -108,5 +120,6 @@ Projects used to drive communication between the client and server.
 * **VoronoiLib** - A library for creating a voronoi tesselation of a given point cloud. Used for visualizing neighbourhood boundaries.
 
 ## Fonts
+Fonts in FreeSO used to be rendered using Monogame's internal system, but were switched to a custom system for sharper rendering at variable size, and more control over the fonts themselves (to support fallback fonts, and potentially builtin emojis).
 * **MSDFExtension** - An extension for the Monogame Content Pipeline that allows the generation of "MSDF fonts", or "muitiple signed distance field". This way of representing characters allows resolution independant scaling that keeps sharp corners and edges at any resolution.
 * **MSDFData** - The data format and helper functions for obtaining MSDF format characters, as well as storing font information such as kerning pairs.
