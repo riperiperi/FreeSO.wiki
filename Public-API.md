@@ -855,3 +855,4 @@ If the API is missing some data you think would be beneficial, you can open an [
 The following are popular projects known to consume the API. They should be notified of any breaking changes. Feel free to add your own to this list.
 * [TSOMania](http://www.tsomania.net/)
 * [FreeSO Dashboard](https://dashboard.thecode.house) [@dotequals](https://github.com/dotequals)
+* [FreeSO Notifier](https://discord.gg/KuzzJZ7) - Nebulae#0666
