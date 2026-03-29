@@ -25,18 +25,18 @@ You can then export any changes from blender back into the .OBJ format. These .O
 Object name conventions must be followed when editing objects for them to successfully re-import into the game. It is allowed to have text after the end of an object name if it is prefaced by an underscore... eg. 0_TEX_1_customname. This is ignored by the importer.
 
 # Blender .OBJ Export Settings
-![](https://cdn.discordapp.com/attachments/353342790698270720/353344236441174017/unknown.png)
+<img width="242" height="350" alt="image" src="https://github.com/user-attachments/assets/77a81b52-dd99-48f3-bcd4-22b684324d2f" />
 
 Faces must be triangulated, and edges should not be allowed. You should also disable "write normals", and it is not necessary to write materials. (textures are inferred from the object name)
 
 # Custom Texture import
 Meshes with custom textures should have objects named as follows. 
 
-![](https://cdn.discordapp.com/attachments/353342790698270720/353343920383721473/unknown.png)
+<img width="139" height="95" alt="image" src="https://github.com/user-attachments/assets/0caf8c4a-4c76-4dfc-96d5-4506fdbd5f35" />
 
 The corresponding textures for each object should be found in the same folder as your exported .OBJ. They don't need the dynamic sprite index (eg. 0_) prepended, since texture resources are shared between all sprites in an iff file.
 
-![](https://cdn.discordapp.com/attachments/353342790698270720/353343608268521473/unknown.png)
+<img width="910" height="369" alt="image" src="https://github.com/user-attachments/assets/9306c7fa-7fc4-467d-9eb9-49c288e1b125" />
 
 # IFF Save mode
 By default, replacement meshes and textures are saved in the Content/MeshReplace folder. If you are making custom content, you can save your replacement meshes and textures directly into the object file using the checkbox at the top of the 3D Debug window.
